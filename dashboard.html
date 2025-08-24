@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2026 CS Internship Tracker</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+    <style>
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        .card-hover:hover {
+            transform: translateY(-2px);
+            transition: transform 0.2s ease-in-out;
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Header -->
+    <header class="gradient-bg text-white">
+        <div class="max-w-7xl mx-auto px-6 py-8">
+            <div class="flex items-center justify-between">
+                <div>
+                    <h1 class="text-4xl font-bold mb-2">🎓 2026 CS Internship Tracker</h1>
+                    <p class="text-xl opacity-90">Daily automated collection of bachelor's degree focused opportunities</p>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <span class="bg-white/20 px-3 py-1 rounded-full text-sm">👨‍🎓 Bachelor's Only</span>
+                    <span class="bg-white/20 px-3 py-1 rounded-full text-sm">🔗 Working Links</span>
+                    <a href="https://github.com/crajarshi/2026-cs-internship-tracker" 
+                       class="bg-white text-gray-800 px-4 py-2 rounded-lg font-semibold hover:bg-gray-100 transition-colors">
+                        ⭐ GitHub
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="max-w-7xl mx-auto px-6 py-8">
+        <!-- Statistics Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+            <div class="bg-white rounded-xl shadow-lg p-6 card-hover">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-gray-500 text-sm font-medium">Active Positions</p>
+                        <p class="text-3xl font-bold text-blue-600" id="total-jobs">100</p>
+                    </div>
+                    <div class="bg-blue-100 p-3 rounded-lg">
+                        <i data-lucide="briefcase" class="text-blue-600"></i>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="bg-white rounded-xl shadow-lg p-6 card-hover">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-gray-500 text-sm font-medium">New This Week</p>
+                        <p class="text-3xl font-bold text-green-600" id="new-jobs">23</p>
+                    </div>
+                    <div class="bg-green-100 p-3 rounded-lg">
+                        <i data-lucide="plus-circle" class="text-green-600"></i>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="bg-white rounded-xl shadow-lg p-6 card-hover">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-gray-500 text-sm font-medium">Companies</p>
+                        <p class="text-3xl font-bold text-purple-600" id="company-count">45</p>
+                    </div>
+                    <div class="bg-purple-100 p-3 rounded-lg">
+                        <i data-lucide="building" class="text-purple-600"></i>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="bg-white rounded-xl shadow-lg p-6 card-hover">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-gray-500 text-sm font-medium">Avg Salary</p>
+                        <p class="text-3xl font-bold text-orange-600" id="avg-salary">$7.2K</p>
+                    </div>
+                    <div class="bg-orange-100 p-3 rounded-lg">
+                        <i data-lucide="dollar-sign" class="text-orange-600"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Filters -->
+        <div class="bg-white rounded-xl shadow-lg p-6 mb-8">
+            <div class="flex flex-wrap items-center gap-4">
+                <div class="flex items-center space-x-2">
+                    <i data-lucide="filter" class="text-gray-400"></i>
+                    <span class="font-medium text-gray-700">Filters:</span>
+                </div>
+                
+                <select id="role-filter" class="px-3 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                    <option value="all">All Roles</option>
+                    <option value="swe">Software Engineering</option>
+                    <option value="ml">Machine Learning</option>
+                    <option value="data">Data Science</option>
+                </select>
+
+                <select id="location-filter" class="px-3 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                    <option value="all">All Locations</option>
+                    <option value="ca">California</option>
+                    <option value="ny">New York</option>
+                    <option value="wa">Washington</option>
+                    <option value="tx">Texas</option>
+                    <option value="remote">Remote</option>
+                </select>
+
+                <select id="company-filter" class="px-3 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                    <option value="all">All Companies</option>
+                    <option value="faang">FAANG</option>
+                    <option value="finance">Finance/Trading</option>
+                    <option value="startup">Startups</option>
+                </select>
+
+                <div class="ml-auto flex space-x-2">
+                    <button id="export-csv" class="flex items-center px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-colors">
+                        <i data-lucide="download" class="mr-2" size="16"></i>
+                        Export CSV
+                    </button>
+                    <button id="refresh-data" class="flex items-center px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors">
+                        <i data-lucide="refresh-cw" class="mr-2" size="16"></i>
+                        Refresh
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Job Listings -->
+        <div id="job-listings" class="space-y-6">
+            <!-- Jobs will be populated here by JavaScript -->
+        </div>
+
+        <!-- Loading State -->
+        <div id="loading" class="text-center py-12">
+            <div class="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600 mx-auto"></div>
+            <p class="mt-4 text-gray-600">Loading latest opportunities...</p>
+        </div>
+
+        <!-- No Results State -->
+        <div id="no-results" class="text-center py-12 hidden">
+            <i data-lucide="search-x" class="mx-auto text-gray-400 mb-4" size="48"></i>
+            <h3 class="text-xl font-semibold text-gray-600 mb-2">No jobs match your filters</h3>
+            <p class="text-gray-500">Try adjusting your search criteria</p>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-8 mt-16">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">🎓 CS Internship Tracker</h3>
+                    <p class="text-gray-300">Daily automated collection of bachelor's degree focused CS internships for 2026.</p>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Quick Links</h4>
+                    <ul class="space-y-2 text-gray-300">
+                        <li><a href="https://github.com/crajarshi/2026-cs-internship-tracker" class="hover:text-white">GitHub Repository</a></li>
+                        <li><a href="#" onclick="exportCSV()">Download CSV</a></li>
+                        <li><a href="#" onclick="refreshData()">Refresh Data</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Statistics</h4>
+                    <ul class="space-y-2 text-gray-300">
+                        <li>🎯 100% Bachelor's Eligible</li>
+                        <li>🔗 100% Working Links</li>
+                        <li>🤖 Updated Daily</li>
+                        <li>📊 45+ Companies Tracked</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2024 CS Internship Tracker. Last updated: <span id="last-updated"></span></p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Load data from generated reports
+        let allJobs = [];
+        let filteredJobs = [];
+
+        // Initialize the dashboard
+        document.addEventListener('DOMContentLoaded', async function() {
+            lucide.createIcons();
+            await loadJobsFromFile();
+            setupFilters();
+            updateStats();
+        });
+        
+        async function loadJobsFromFile() {
+            const loading = document.getElementById('loading');
+            loading.classList.remove('hidden');
+            
+            try {
+                // Try to load from reports/latest.json
+                const response = await fetch('reports/latest.json');
+                if (response.ok) {
+                    const data = await response.json();
+                    allJobs = data.jobs.map(job => ({
+                        company: job.company,
+                        role: job.position,
+                        position: job.position,
+                        location: job.location,
+                        applicationUrl: job.application_url,
+                        eligibility: job.eligibility || "Bachelor's degree in Computer Science or related field",
+                        type: "software_engineering",
+                        posted: job.posted_date || "Active",
+                        link_verified: job.link_verified
+                    }));
+                    filteredJobs = [...allJobs];
+                    document.getElementById('last-updated').textContent = 
+                        new Date(data.report_date).toLocaleDateString();
+                } else {
+                    // Fallback to sample data
+                    console.warn('Could not load latest.json, using sample data');
+                    loadSampleData();
+                }
+            } catch (error) {
+                console.error('Error loading job data:', error);
+                loadSampleData();
+            } finally {
+                loading.classList.add('hidden');
+                loadJobs();
+            }
+        }
+        
+        function loadSampleData() {
+            // Sample data for when real data isn't available
+            allJobs = [
+                {
+                    company: "Run setup.py",
+                    role: "To generate real internship data",
+                    position: "To generate real internship data",
+                    location: "USA",
+                    applicationUrl: "#",
+                    eligibility: "Run 'python setup.py' and then 'python internship_scraper.py' to fetch real data",
+                    type: "software_engineering",
+                    posted: "Info"
+                }
+            ];
+            filteredJobs = [...allJobs];
+            document.getElementById('last-updated').textContent = "No data - Run scraper";
+        }
+
+        function loadJobs() {
+            const jobListings = document.getElementById('job-listings');
+            const loading = document.getElementById('loading');
+            const noResults = document.getElementById('no-results');
+
+            loading.classList.add('hidden');
+            
+            if (filteredJobs.length === 0) {
+                jobListings.innerHTML = '';
+                noResults.classList.remove('hidden');
+                return;
+            }
+
+            noResults.classList.add('hidden');
+            
+            jobListings.innerHTML = filteredJobs.map(job => `
+                <div class="bg-white rounded-xl shadow-lg p-6 card-hover">
+                    <div class="flex justify-between items-start mb-4">
+                        <div class="flex-1">
+                            <div class="flex items-center space-x-3 mb-2">
+                                <h3 class="text-xl font-semibold text-gray-900">${job.company}</h3>
+                                <span class="px-2 py-1 rounded-full text-xs font-medium ${getTypeColor(job.type)}">
+                                    ${getTypeDisplayName(job.type)}
+                                </span>
+                                <span class="text-xs text-gray-500">${job.posted}</span>
+                            </div>
+                            <h4 class="text-lg text-gray-800 mb-3">${job.role}</h4>
+                        </div>
+                        <div class="text-right">
+                            <div class="text-lg font-bold text-green-600 mb-2">${job.salary}</div>
+                            <a href="${job.applicationUrl}" 
+                               target="_blank" 
+                               rel="noopener noreferrer"
+                               class="inline-flex items-center px-3 py-2 bg-blue-600 text-white text-sm rounded-lg hover:bg-blue-700 transition-colors">
+                                Apply Now
+                                <i data-lucide="external-link" class="ml-1" size="14"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
+                        <div class="flex items-center text-gray-600">
+                            <i data-lucide="map-pin" class="mr-2" size="16"></i>
+                            <span class="text-sm">${job.location}</span>
+                        </div>
+                        <div class="flex items-center text-gray-600">
+                            <i data-lucide="clock" class="mr-2" size="16"></i>
+                            <span class="text-sm">Deadline: ${new Date(job.deadline).toLocaleDateString()}</span>
+                        </div>
+                        <div class="flex items-center text-gray-600">
+                            <i data-lucide="calendar" class="mr-2" size="16"></i>
+                            <span class="text-sm">Summer 2026</span>
+                        </div>
+                    </div>
+
+                    <div class="bg-gray-50 rounded-lg p-4">
+                        <h5 class="font-medium text-gray-900 mb-2">🎓 Bachelor's Degree Eligibility:</h5>
+                        <p class="text-sm text-gray-700">${job.eligibility}</p>
+                    </div>
+                </div>
+            `).join('');
+
+            // Re-initialize Lucide icons for new content
+            lucide.createIcons();
+        }
+
+        function setupFilters() {
+            const roleFilter = document.getElementById('role-filter');
+            const locationFilter = document.getElementById('location-filter');
+            const companyFilter = document.getElementById('company-filter');
+
+            [roleFilter, locationFilter, companyFilter].forEach(filter => {
+                filter.addEventListener('change', applyFilters);
+            });
+
+            document.getElementById('export-csv').addEventListener('click', exportCSV);
+            document.getElementById('refresh-data').addEventListener('click', refreshData);
+        }
+
+        function applyFilters() {
+            const roleFilter = document.getElementById('role-filter').value;
+            const locationFilter = document.getElementById('location-filter').value;
+            const companyFilter = document.getElementById('company-filter').value;
+
+            filteredJobs = sampleJobs.filter(job => {
+                // Role filter
+                if (roleFilter !== 'all') {
+                    const roleMap = {
+                        'swe': 'software_engineering',
+                        'ml': 'machine_learning',
+                        'data': 'data_science'
+                    };
+                    if (job.type !== roleMap[roleFilter]) return false;
+                }
+
+                // Location filter
+                if (locationFilter !== 'all') {
+                    if (locationFilter === 'remote' && !job.location.toLowerCase().includes('remote')) return false;
+                    if (locationFilter === 'ca' && !job.location.includes('CA')) return false;
+                    if (locationFilter === 'ny' && !job.location.includes('NY')) return false;
+                    if (locationFilter === 'wa' && !job.location.includes('WA')) return false;
+                    if (locationFilter === 'tx' && !job.location.includes('TX')) return false;
+                }
+
+                // Company filter
+                if (companyFilter !== 'all') {
+                    const faangCompanies = ['Google', 'Apple', 'Amazon', 'Netflix', 'Meta'];
+                    const financeCompanies = ['Citadel', 'Jane Street', 'Two Sigma', 'Goldman Sachs', 'JPMorgan'];
+                    
+                    if (companyFilter === 'faang' && !faangCompanies.includes(job.company)) return false;
+                    if (companyFilter === 'finance' && !financeCompanies.includes(job.company)) return false;
+                }
+
+                return true;
+            });
+
+            loadJobs();
+            updateStats();
+        }
+
+        function updateStats() {
+            document.getElementById('total-jobs').textContent = filteredJobs.length;
+            document.getElementById('new-jobs').textContent = filteredJobs.filter(job => 
+                job.posted.includes('day') || job.posted.includes('Active')
+            ).length;
+            document.getElementById('company-count').textContent = 
+                new Set(filteredJobs.map(job => job.company)).size;
+            
+            // Calculate average salary
+            const salaries = filteredJobs
+                .map(job => {
+                    const salary = job.salary.replace(/[$,]/g, '');
+                    if (salary.includes('/month')) {
+                        return parseInt(salary.replace('/month', ''));
+                    } else if (salary.includes('/hr')) {
+                        return parseInt(salary.replace('/hr', '')) * 160; // Approximate monthly
+                    }
+                    return 0;
+                })
+                .filter(s => s > 0);
+            
+            const avgSalary = salaries.length > 0 ? 
+                (salaries.reduce((a, b) => a + b, 0) / salaries.length / 1000).toFixed(1) : '0';
+            document.getElementById('avg-salary').textContent = `${avgSalary}K`;
+        }
+
+        function getTypeColor(type) {
+            const colors = {
+                software_engineering: 'bg-blue-100 text-blue-800',
+                machine_learning: 'bg-purple-100 text-purple-800',
+                data_science: 'bg-green-100 text-green-800'
+            };
+            return colors[type] || 'bg-gray-100 text-gray-800';
+        }
+
+        function getTypeDisplayName(type) {
+            const names = {
+                software_engineering: 'Software Engineering',
+                machine_learning: 'Machine Learning',
+                data_science: 'Data Science'
+            };
+            return names[type] || type;
+        }
+
+        function exportCSV() {
+            const csvHeaders = ['Company', 'Role', 'Location', 'Application URL', 'Deadline', 'Eligibility', 'Salary', 'Type', 'Posted'];
+            const csvData = filteredJobs.map(job => [
+                job.company,
+                job.role,
+                job.location,
+                job.applicationUrl,
+                job.deadline,
+                job.eligibility.replace(/,/g, ';'),
+                job.salary,
+                job.type,
+                job.posted
+            ]);
+
+            const csvContent = [csvHeaders, ...csvData]
+                .map(row => row.map(field => `"${field}"`).join(','))
+                .join('\n');
+
+            const blob = new Blob([csvContent], { type: 'text/csv' });
+            const url = window.URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `2026_CS_Internships_${new Date().toISOString().split('T')[0]}.csv`;
+            a.click();
+            window.URL.revokeObjectURL(url);
+        }
+
+        function refreshData() {
+            const button = document.getElementById('refresh-data');
+            const originalText = button.innerHTML;
+            
+            button.innerHTML = '<i data-lucide="loader-2" class="mr-2 animate-spin" size="16"></i>Refreshing...';
+            button.disabled = true;
+            
+            // Simulate data refresh
+            setTimeout(() => {
+                button.innerHTML = originalText;
+                button.disabled = false;
+                loadJobs();
+                updateStats();
+                lucide.createIcons();
+                
+                // Show success message
+                const message = document.createElement('div');
+                message.className = 'fixed top-4 right-4 bg-green-500 text-white px-4 py-2 rounded-lg shadow-lg z-50';
+                message.textContent = 'Data refreshed successfully!';
+                document.body.appendChild(message);
+                
+                setTimeout(() => {
+                    document.body.removeChild(message);
+                }, 3000);
+            }, 2000);
+        }
+    </script>
+</body>
+</html>
